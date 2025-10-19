@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Конь – Любэ | Аккорды</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <header class="global-nav">
+    <a href="../../../tabs/index.html" class="nav-link">Табы для гитары</a>
+    <a href="../../../chords/index.html" class="nav-link active">Аккорды для песен</a>
+  </header>
+
+  <main class="song-page">
+    <button onclick="goBackToChords()" class="back-button">← Назад к песням</button>
+    <h1>Конь — Любэ</h1>
+
+    <div class="controls">
+      <div class="control-group">
+        <button id="toggleScroll">▶ Автопрокрутка</button>
+        <label>Скорость:</label>
+        <select id="scrollSpeed">
+          <option value="10000">Медленно</option>
+          <option value="6000" selected>Средне</option>
+          <option value="3000">Быстро</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <button onclick="transpose(-1)">♭</button>
+        <span id="transposeLabel">Тональность: 0</span>
+        <button onclick="transpose(1)">♯</button>
+      </div>
+    </div>
+
+    <div class="song-layout">
+      <div class="lyrics-column">
+        <h2>Аккорды песни</h2>
+        <div class="lyrics-container" id="lyricsContainer"></div>
+
+        <h2>О песне</h2>
+        <div class="song-info"></div>
+
+        <div class="other-songs-list">
+          <h2>Другие песни исполнителя</h2>
+          <ul></ul>
+        </div>
+      </div>
+      <div class="chords-sidebar" id="chordsSidebar"></div>
+    </div>
+  </main>
+
+  <script src="../../../assets/js/chords.js"></script>
+  <script>
+    const originalLyrics = [
+      [{ chord: "Em", word: "Выйду ночью в поле с конём," }],
+      [{ chord: "Em", word: "Ночкой тёмной " }, { chord: "D", word: "тихо " }, { chord: "G", word: "пойдём." }, { chord: "E", word: "" }],
+      [{ chord: "Am", word: "Мы пойдём с конём " }, { chord: "D", word: "по полю " }, { chord: "G", word: "вдвоём," }, { chord: "C", word: "" }],
+      [{ chord: "Am", word: "Мы пойдём с конём " }, { chord: "B7", word: "по полю " }, { chord: "Em", word: "вдвоём." }, { chord: "E", word: "" }],
+      [{ chord: "Am", word: "Ночью в поле звёзд благодать..." }],
+      [{ chord: "Em", word: "В поле " }, { chord: "D", word: "никого " }, { chord: "G", word: "не видать." }, { chord: "E", word: "" }],
+      [{ chord: "Am", word: "Только мы с конём " }, { chord: "D", word: "по полю " }, { chord: "G", word: "идём," }, { chord: "C", word: "" }],
+      [{ chord: "Am", word: "Только мы с конём " }, { chord: "B7", word: "по полю " }, { chord: "Em", word: "идём." }, { chord: "E", word: "" }],
+      [{ chord: "Em", word: "Сяду я верхом на коня," }],
+      [{ chord: "Em", word: "Ты неси " }, { chord: "D", word: "по полю " }, { chord: "G", word: "меня." }, { chord: "E", word: "" }],
+      [{ chord: "Am", word: "По бескрайнему " }, { chord: "D", word: "полю " }, { chord: "G", word: "моему," }, { chord: "C", word: "" }],
+      [{ chord: "Am", word: "По бескрайнему " }, { chord: "B7", word: "полю " }, { chord: "Em", word: "моему." }],
+      [{ chord: "Em", word: "Дай-ка я разок посмотрю —" }],
+      [{ chord: "Em", word: "Где рождает " }, { chord: "D", word: "поле " }, { chord: "G", word: "зарю." }, { chord: "E", word: "" }],
+      [{ chord: "Am", word: "Аль брусничный " }, { chord: "D", word: "цвет, алый " }, { chord: "G", word: "да рассвет," }, { chord: "C", word: "" }],
+      [{ chord: "Am", word: "Али есть то место, " }, { chord: "B7", word: "али его " }, { chord: "Em", word: "нет." }, { chord: "E", word: "" }]
+    ];
+
+    const songInfoText = `«Конь» — одна из самых лиричных и философских песен группы «Любэ». В образе коня, бегущего по бескрайнему полю, — метафора свободы, поиска смысла и связи с родной землёй. Песня стала символом русской души и её вечных вопросов.`;
+
+    const otherSongsList = [
+      { href: "kombat.html", title: "Комбат" },
+      // { href: "../ddt/dojd.html", title: "Дождь" },
+      // { href: "../nautilus/chep.html", title: "Скованные одной цепью" }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initSongPage(originalLyrics, songInfoText, otherSongsList);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Звезда по имени Солнце – Кино | Аккорды</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <header class="global-nav">
+    <a href="../../../tabs/index.html" class="nav-link">Табы для гитары</a>
+    <a href="../../../chords/index.html" class="nav-link active">Аккорды для песен</a>
+  </header>
+
+  <main class="song-page">
+    <button onclick="goBackToChords()" class="back-button">← Назад к песням</button>
+    <h1>Звезда по имени Солнце — Кино</h1>
+
+    <div class="controls">
+      <div class="control-group">
+        <button id="toggleScroll">▶ Автопрокрутка</button>
+        <label>Скорость:</label>
+        <select id="scrollSpeed">
+          <option value="10000">Медленно</option>
+          <option value="6000" selected>Средне</option>
+          <option value="3000">Быстро</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <button onclick="transpose(-1)">♭</button>
+        <span id="transposeLabel">Тональность: 0</span>
+        <button onclick="transpose(1)">♯</button>
+      </div>
+    </div>
+
+    <div class="song-layout">
+      <div class="lyrics-column">
+        <h2>Аккорды песни</h2>
+        <div class="lyrics-container" id="lyricsContainer"></div>
+
+        <h2>О песне</h2>
+        <div class="song-info"></div>
+
+        <div class="other-songs-list">
+          <h2>Другие песни исполнителя</h2>
+          <ul></ul>
+        </div>
+      </div>
+      <div class="chords-sidebar" id="chordsSidebar"></div>
+    </div>
+  </main>
+
+  <script src="../../../assets/js/chords.js"></script>
+  <script>
+    const originalLyrics = [
+      [{ chord: "Am", word: "Белый снег, серый лед," }],
+      [{ chord: "G", word: "На растрескавшейся земле." }],
+      [{ chord: "F", word: "Одеялом лоскутным на ней - " }],
+      [{ chord: "C", word: "Город в дорожной петле. " }], 
+      [{ chord: "G", word: "А над городом плывут облака," }],
+      [{ chord: "Am", word: "Закрывая небесный свет. " }],
+      [{ chord: "G", word: "А над городом - желтый дым," }],
+      [{ chord: "F", word: "Городу две тысячи лет, " }],
+      [{ chord: "Am", word: "Звезда по имени Солнце " }],
+      [{ chord: "G", word: "Прожитых под светом Звезды" }],
+      [{ chord: "F", word: "По имени Солнце..." }]
+    ];
+
+    const songInfoText = `«Звезда по имени Солнце» — философская баллада Виктора Цоя, написанная в 1988 году. Песня размышляет о быстротечности жизни, неизбежности смерти и вечном цикле возрождения.`;
+
+    const otherSongsList = [
+      { href: "gruppa-krovi.html", title: "Группа крови" },
+      { href: "vosmiklassnitsa.html", title: "Восьмиклассница" },
+      { href: "peremen.html", title: "Перемен!" }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initSongPage(originalLyrics, songInfoText, otherSongsList);
+    });
+  </script>
+</body>
+</html>

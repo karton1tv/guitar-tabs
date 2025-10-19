@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Осень – ДДТ | Аккорды</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <header class="global-nav">
+    <a href="../../../tabs/index.html" class="nav-link">Табы для гитары</a>
+    <a href="../../../chords/index.html" class="nav-link active">Аккорды для песен</a>
+  </header>
+
+  <main class="song-page">
+    <button onclick="goBackToChords()" class="back-button">← Назад к песням</button>
+    <h1>Осень — ДДТ</h1>
+
+    <div class="controls">
+      <div class="control-group">
+        <button id="toggleScroll">▶ Автопрокрутка</button>
+        <label>Скорость:</label>
+        <select id="scrollSpeed">
+          <option value="10000">Медленно</option>
+          <option value="6000" selected>Средне</option>
+          <option value="3000">Быстро</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <button onclick="transpose(-1)">♭</button>
+        <span id="transposeLabel">Тональность: 0</span>
+        <button onclick="transpose(1)">♯</button>
+      </div>
+    </div>
+
+    <div class="song-layout">
+      <div class="lyrics-column">
+        <h2>Аккорды песни</h2>
+        <div class="lyrics-container" id="lyricsContainer"></div>
+
+        <h2>О песне</h2>
+        <div class="song-info"></div>
+
+        <div class="other-songs-list">
+          <h2>Другие песни исполнителя</h2>
+          <ul></ul>
+        </div>
+      </div>
+      <div class="chords-sidebar" id="chordsSidebar"></div>
+    </div>
+  </main>
+
+  <script src="../../../assets/js/chords.js"></script>
+  <script>
+    const originalLyrics = [
+      [{ chord: "Am", word: "Что такое осень? " }, { chord: "E", word: "Это небо" }],
+      [{ chord: "A7", word: "Плачущее небо " }, { chord: "Dm", word: "под ногами" }],
+      [{ chord: "Dm", word: "В лужах разлетаются птицы " }, { chord: "Am", word: "с облаками" }],
+      [{ chord: "E", word: "Осень, я давно " }, { chord: "Am", word: "с тобою " }, { chord: "A7", word: "не был." }],
+      [{ chord: "Dm", word: "В лужах разлетаются птицы " }, { chord: "Am", word: "с облаками" }],
+      [{ chord: "E", word: "Осень, я давно " }, { chord: "Am", word: "с тобою не был." }],
+      [{ chord: "Am", word: "Осень. " }, { chord: "F", word: "В небе " }, { chord: "Dm", word: "жгут корабли" }],
+      [{ chord: "Am", word: "Осень. " }, { chord: "F", word: "Мне бы " }, { chord: "Dm", word: "прочь от земли" }],
+      [{ chord: "Dm", word: "Там, где " }, { chord: "E", word: "в море " }, { chord: "Am", word: "тонет " }, { chord: "F", word: "печаль" }],
+      [{ chord: "Dm", word: "Осень, " }, { chord: "E", word: "темная даль." }],
+      [{ chord: "Am", word: "Что такое осень? " }, { chord: "E", word: "Это камни" }],
+      [{ chord: "A7", word: "Верность над " }, { chord: "Dm", word: "чернеющей Невою" }],
+      [{ chord: "Dm", word: "Осень, ты напомнила душе " }, { chord: "Am", word: "о самом главном" }],
+      [{ chord: "E", word: "Осень, я опять " }, { chord: "Am", word: "лишен " }, { chord: "A7", word: "покоя." }],
+      [{ chord: "Am", word: "Осень. " }, { chord: "F", word: "В небе " }, { chord: "Dm", word: "жгут корабли" }],
+      [{ chord: "Am", word: "Осень. " }, { chord: "F", word: "Мне бы " }, { chord: "Dm", word: "прочь от земли" }],
+      [{ chord: "Dm", word: "Там, где " }, { chord: "E", word: "в море " }, { chord: "Am", word: "тонет " }, { chord: "F", word: "печаль" }],
+      [{ chord: "Dm", word: "Осень, " }, { chord: "E", word: "темная даль." }]
+    ];
+
+    const songInfoText = `«Осень» — одна из самых лиричных песен ДДТ. Написана Юрием Шевчуком в конце 1980-х. Песня передаёт меланхолию увядающей природы и внутреннюю рефлексию человека.`;
+
+    const otherSongsList = [
+      { href: "dojd.html", title: "Дождь" }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initSongPage(originalLyrics, songInfoText, otherSongsList);
+    });
+  </script>
+</body>
+</html>

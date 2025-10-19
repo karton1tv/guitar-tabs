@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Highway to Hell – AC/DC | Аккорды</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <header class="global-nav">
+    <a href="../../../tabs/index.html" class="nav-link">Табы для гитары</a>
+    <a href="../../../chords/index.html" class="nav-link active">Аккорды для песен</a>
+  </header>
+
+  <main class="song-page">
+    <button onclick="goBackToChords()" class="back-button">← Назад к песням</button>
+    <h1>Highway to Hell — AC/DC</h1>
+
+    <div class="controls">
+      <div class="control-group">
+        <button id="toggleScroll">▶ Автопрокрутка</button>
+        <label>Скорость:</label>
+        <select id="scrollSpeed">
+          <option value="10000">Медленно</option>
+          <option value="6000" selected>Средне</option>
+          <option value="3000">Быстро</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <button onclick="transpose(-1)">♭</button>
+        <span id="transposeLabel">Тональность: 0</span>
+        <button onclick="transpose(1)">♯</button>
+      </div>
+    </div>
+
+    <div class="song-layout">
+      <div class="lyrics-column">
+        <h2>Аккорды песни</h2>
+        <div class="lyrics-container" id="lyricsContainer"></div>
+
+        <h2>О песне</h2>
+        <div class="song-info"></div>
+
+        <div class="other-songs-list">
+          <h2>Другие песни исполнителя</h2>
+          <ul></ul>
+        </div>
+      </div>
+      <div class="chords-sidebar" id="chordsSidebar"></div>
+    </div>
+  </main>
+
+  <script src="../../../assets/js/chords.js"></script>
+  <script>
+    const originalLyrics = [
+      [{ chord: "A", word: "Living " }, { chord: "D", word: "easy, " }, { chord: "G", word: "living " }, { chord: "D", word: "free" }],
+      [{ chord: "A", word: "Season " }, { chord: "D", word: "ticket " }, { chord: "G", word: "on a one-way " }, { chord: "D", word: "ride" }],
+      [{ chord: "A", word: "Asking " }, { chord: "D", word: "nothing, " }, { chord: "G", word: "leave me " }, { chord: "D", word: "be" }],
+      [{ chord: "A", word: "Taking " }, { chord: "D", word: "everything " }, { chord: "G", word: "in my " }, { chord: "D", word: "stride" }],
+      [{ chord: "A", word: "Don't need " }, { chord: "D", word: "reason, " }, { chord: "G", word: "don't need " }, { chord: "D", word: "rhyme" }],
+      [{ chord: "A", word: "Ain't nothing " }, { chord: "D", word: "I would " }, { chord: "G", word: "rather " }, { chord: "D", word: "do" }],
+      [{ chord: "A", word: "Going " }, { chord: "D", word: "down, " }, { chord: "G", word: "party " }, { chord: "D", word: "time" }],
+      [{ chord: "A", word: "My friends " }, { chord: "E", word: "are gonna be there too" }],
+      // Припев
+      [{ chord: "A", word: "I'm on the " }, { chord: "D", word: "highway " }, { chord: "G", word: "to " }, { chord: "D", word: "hell" }],
+      [{ chord: "A", word: "I'm on the " }, { chord: "D", word: "highway " }, { chord: "G", word: "to " }, { chord: "D", word: "hell" }],
+      [{ chord: "A", word: "Highway " }, { chord: "D", word: "to " }, { chord: "G", word: "hell" }],
+      [{ chord: "A", word: "I'm on the " }, { chord: "G", word: "highway " }, { chord: "D", word: "to " }, { chord: "Dsus4", word: "hell" }],
+      // Куплет 2
+      [{ chord: "A", word: "No stop " }, { chord: "D", word: "signs, " }, { chord: "G", word: "speed " }, { chord: "D", word: "limit" }],
+      [{ chord: "A", word: "Nobody's " }, { chord: "D", word: "gonna " }, { chord: "G", word: "slow me " }, { chord: "D", word: "down" }],
+      [{ chord: "A", word: "Like a " }, { chord: "D", word: "wheel, " }, { chord: "G", word: "gonna " }, { chord: "D", word: "spin it" }],
+      [{ chord: "A", word: "Nobody's " }, { chord: "D", word: "gonna " }, { chord: "G", word: "mess me " }, { chord: "D", word: "round" }],
+      [{ chord: "A", word: "Hey " }, { chord: "D", word: "Satan, " }, { chord: "G", word: "payed my " }, { chord: "D", word: "dues" }],
+      [{ chord: "A", word: "Playing " }, { chord: "D", word: "in a " }, { chord: "G", word: "rocking " }, { chord: "D", word: "band" }],
+      [{ chord: "A", word: "Hey " }, { chord: "D", word: "Momma, " }, { chord: "G", word: "look at " }, { chord: "D", word: "me" }],
+      [{ chord: "A", word: "I'm on my way " }, { chord: "E", word: "to the promised land" }],
+      // Повтор припева
+      [{ chord: "A", word: "I'm on the " }, { chord: "D", word: "highway " }, { chord: "G", word: "to " }, { chord: "D", word: "hell" }],
+      [{ chord: "A", word: "I'm on the " }, { chord: "D", word: "highway " }, { chord: "G", word: "to " }, { chord: "D", word: "hell" }],
+      [{ chord: "A", word: "Highway " }, { chord: "D", word: "to " }, { chord: "G", word: "hell" }],
+      [{ chord: "A", word: "I'm on the " }, { chord: "G", word: "highway " }, { chord: "D", word: "to " }, { chord: "Dsus4", word: "hell" }]
+    ];
+
+    const songInfoText = `«Highway to Hell» — одна из самых известных композиций австралийской рок-группы AC/DC. Выпущена в 1979 году в одноимённом альбоме. Текст написан вокалистом Боном Скоттом, музыка — братьями Ангусом и Малькольмом Янгами. Песня стала символом рок-н-ролльной свободы и ироничным взглядом на путь к саморазрушению.`;
+
+    const otherSongsList = [
+      // { href: "../kino/gruppa-krovi.html", title: "Группа крови" },
+      // { href: "../kis/kamnem-po-golove.html", title: "Камнем по голове" },
+      // { href: "../nautilus/chep.html", title: "Скованные одной цепью" }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initSongPage(originalLyrics, songInfoText, otherSongsList);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Дождь – ДДТ | Аккорды</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <header class="global-nav">
+    <a href="../../../tabs/index.html" class="nav-link">Табы для гитары</a>
+    <a href="../../../chords/index.html" class="nav-link active">Аккорды для песен</a>
+  </header>
+
+  <main class="song-page">
+    <button onclick="goBackToChords()" class="back-button">← Назад к песням</button>
+    <h1>Дождь — ДДТ</h1>
+
+    <div class="controls">
+      <div class="control-group">
+        <button id="toggleScroll">▶ Автопрокрутка</button>
+        <label>Скорость:</label>
+        <select id="scrollSpeed">
+          <option value="10000">Медленно</option>
+          <option value="6000" selected>Средне</option>
+          <option value="3000">Быстро</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <button onclick="transpose(-1)">♭</button>
+        <span id="transposeLabel">Тональность: 0</span>
+        <button onclick="transpose(1)">♯</button>
+      </div>
+    </div>
+
+    <div class="song-layout">
+      <div class="lyrics-column">
+        <h2>Аккорды песни</h2>
+        <div class="lyrics-container" id="lyricsContainer"></div>
+
+        <h2>О песне</h2>
+        <div class="song-info"></div>
+
+        <div class="other-songs-list">
+          <h2>Другие песни исполнителя</h2>
+          <ul></ul>
+        </div>
+      </div>
+      <div class="chords-sidebar" id="chordsSidebar"></div>
+    </div>
+  </main>
+
+  <script src="../../../assets/js/chords.js"></script>
+  <script>
+    const originalLyrics = [
+      [{ chord: "Am", word: "Дождь. " }, { chord: "", word: "Звонкой пеленой" }],
+      [{ chord: "", word: "наполнил " }, { chord: "E", word: "небо майский дождь." }],
+      [{ chord: "Dm", word: "Гром " }, { chord: "", word: "прогремел по крышам," }],
+      [{ chord: "E", word: "распугал " }, { chord: "", word: "всех кошек гром." }],
+      [{ chord: "", word: "Я открыл " }, { chord: "F", word: "окно " }, { chord: "", word: "и веселый ветер" }],
+      [{ chord: "E", word: "разметал " }, { chord: "", word: "всё на " }, { chord: "Am", word: "столе." }],
+      [{ chord: "", word: "Глупые " }, { chord: "F", word: "стихи, " }, { chord: "", word: "что писал я" }],
+      [{ chord: "Dm", word: "в душной " }, { chord: "E", word: "и унылой " }, { chord: "Am", word: "пустоте." }],
+      [{ chord: "Am", word: "" }, { chord: "Am/C", word: "" }, { chord: "Dm", word: "" }, { chord: "E", word: "" }],
+      [{ chord: "Am", word: "Грянул " }, { chord: "", word: "майский гром и веселье" }],
+      [{ chord: "", word: "наполнил " }, { chord: "Dm", word: "бурною " }, { chord: "E", word: "пьянящею " }, { chord: "Am", word: "волной." }],
+      [{ chord: "Am/C", word: "Окатило: " }, { chord: "Dm", word: "«Эй, вставай-ка" }],
+      [{ chord: "E", word: "и попрыгай " }, { chord: "", word: "вслед за мной»." }],
+      [{ chord: "", word: "Выходи во " }, { chord: "F", word: "двор " }, { chord: "", word: "и по лужам " }, { chord: "Dm", word: "бегай," }],
+      [{ chord: "", word: "хоть до " }, { chord: "E", word: "самого " }, { chord: "", word: "утра." }],
+      [{ chord: "", word: "Посмотри, " }, { chord: "F", word: "как " }, { chord: "", word: "носится " }, { chord: "Dm", word: "смешная" }],
+      [{ chord: "E", word: "и святая " }, { chord: "", word: "носится " }, { chord: "Am", word: "детвора." }],
+      [{ chord: "Am", word: "" }, { chord: "Am/C", word: "" }, { chord: "Dm", word: "" }, { chord: "E", word: "" }]
+    ];
+
+    const songInfoText = `«Дождь» — ранняя песня ДДТ, написанная Юрием Шевчуком в 1980-х годах. В ней чувствуется влияние поэзии и романтизма: дождь становится символом очищения и пробуждения.`;
+
+    const otherSongsList = [
+      { href: "osen.html", title: "Осень" }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initSongPage(originalLyrics, songInfoText, otherSongsList);
+    });
+  </script>
+</body>
+</html>

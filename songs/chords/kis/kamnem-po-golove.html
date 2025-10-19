@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Камнем по голове – Король и Шут | Аккорды</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <header class="global-nav">
+    <a href="../../../tabs/index.html" class="nav-link">Табы для гитары</a>
+    <a href="../../../chords/index.html" class="nav-link active">Аккорды для песен</a>
+  </header>
+
+  <main class="song-page">
+    <button onclick="goBackToChords()" class="back-button">← Назад к песням</button>
+    <h1>Камнем по голове — Король и Шут</h1>
+
+    <div class="controls">
+      <div class="control-group">
+        <button id="toggleScroll">▶ Автопрокрутка</button>
+        <label>Скорость:</label>
+        <select id="scrollSpeed">
+          <option value="10000">Медленно</option>
+          <option value="6000" selected>Средне</option>
+          <option value="3000">Быстро</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <button onclick="transpose(-1)">♭</button>
+        <span id="transposeLabel">Тональность: 0</span>
+        <button onclick="transpose(1)">♯</button>
+      </div>
+    </div>
+
+    <div class="song-layout">
+      <div class="lyrics-column">
+        <h2>Аккорды песни</h2>
+        <div class="lyrics-container" id="lyricsContainer"></div>
+
+        <h2>О песне</h2>
+        <div class="song-info"></div>
+
+        <div class="other-songs-list">
+          <h2>Другие песни исполнителя</h2>
+          <ul></ul>
+        </div>
+      </div>
+      <div class="chords-sidebar" id="chordsSidebar"></div>
+    </div>
+  </main>
+
+  <script src="../../../assets/js/chords.js"></script>
+  <script>
+    const originalLyrics = [
+      [{ chord: "Am", word: "В провинциальном " }, { chord: "", word: "городке" }],
+      [{ chord: "F", word: "Был праздник, музыка " }, { chord: "", word: "звучала," }],
+      [{ chord: "Dm", word: "Но вот в ликующей " }, { chord: "", word: "толпе" }],
+      [{ chord: "E", word: "Возник зловещий лик " }, { chord: "", word: "бродяги." }],
+      [{ chord: "Am", word: "Он шёл, как будто бы " }, { chord: "", word: "один," }],
+      [{ chord: "F", word: "Толпа его не " }, { chord: "", word: "замечала." }],
+      [{ chord: "G", word: "И как-то странно на " }, { chord: "", word: "него" }],
+      [{ chord: "E", word: "Смотрели местные " }, { chord: "", word: "собаки." }],
+      // Проигрыш
+      [{ chord: "A5", word: "" }, { chord: "A5", word: "" }, { chord: "F5", word: "" }, { chord: "D5", word: "" }, { chord: "D5", word: "" }],
+      // Припев
+      [{ chord: "Am", word: "В чёрном " }, { chord: "G", word: "цилиндре, " }, { chord: "C", word: "в наряде " }, { chord: "F", word: "старинном" }],
+      [{ chord: "Dm", word: "В город на праздник " }, { chord: "E", word: "путник очень спешил." }],
+      [{ chord: "Am", word: "По горам " }, { chord: "G", word: "пробирался " }, { chord: "C", word: "и улыбался," }, { chord: "F", word: "" }],
+      [{ chord: "Dm", word: "Но камень сорвался " }, { chord: "E", word: "в пропасть с горных вершин." }],
+      // Куплет 2
+      [{ chord: "Am", word: "Был грязный плащ на нём " }, { chord: "", word: "одет," }],
+      [{ chord: "F", word: "Цилиндр чёрный смят " }, { chord: "", word: "в гармошку." }],
+      [{ chord: "Dm", word: "Себе под ноги он " }, { chord: "", word: "глядел," }],
+      [{ chord: "E", word: "А в кулаке сжимал он " }, { chord: "", word: "маску." }],
+      [{ chord: "Am", word: "Но кто-то крикнул " }, { chord: "", word: "вдруг: «Привет," }],
+      [{ chord: "F", word: "Повеселился б ты " }, { chord: "", word: "немножко!" }],
+      [{ chord: "G", word: "В такой весёлый " }, { chord: "", word: "светлый день" }],
+      [{ chord: "E", word: "Как можно быть таким " }, { chord: "", word: "несчастным?»" }]
+    ];
+
+    const songInfoText = `«Камнем по голове» — одна из самых атмосферных и драматичных песен группы «Король и Шут». В ней переплетаются образы праздника и одиночества, маски и подлинной боли. Песня основана на мотивах готической прозы и фольклора.`;
+
+    const otherSongsList = [
+      // { href: "../kino/peremen.html", title: "Перемен!" },
+      // { href: "../lyube/kon.html", title: "Конь" },
+      // { href: "../acdc/highway.html", title: "Highway to Hell" }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initSongPage(originalLyrics, songInfoText, otherSongsList);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Комбат – Любэ | Аккорды</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <header class="global-nav">
+    <a href="../../../tabs/index.html" class="nav-link">Табы для гитары</a>
+    <a href="../../../chords/index.html" class="nav-link active">Аккорды для песен</a>
+  </header>
+
+  <main class="song-page">
+    <button onclick="goBackToChords()" class="back-button">← Назад к песням</button>
+    <h1>Комбат — Любэ</h1>
+
+    <div class="controls">
+      <div class="control-group">
+        <button id="toggleScroll">▶ Автопрокрутка</button>
+        <label>Скорость:</label>
+        <select id="scrollSpeed">
+          <option value="10000">Медленно</option>
+          <option value="6000" selected>Средне</option>
+          <option value="3000">Быстро</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <button onclick="transpose(-1)">♭</button>
+        <span id="transposeLabel">Тональность: 0</span>
+        <button onclick="transpose(1)">♯</button>
+      </div>
+    </div>
+
+    <div class="song-layout">
+      <div class="lyrics-column">
+        <h2>Аккорды песни</h2>
+        <div class="lyrics-container" id="lyricsContainer"></div>
+
+        <h2>О песне</h2>
+        <div class="song-info"></div>
+
+        <div class="other-songs-list">
+          <h2>Другие песни исполнителя</h2>
+          <ul></ul>
+        </div>
+      </div>
+      <div class="chords-sidebar" id="chordsSidebar"></div>
+    </div>
+  </main>
+
+  <script src="../../../assets/js/chords.js"></script>
+  <script>
+    const originalLyrics = [
+      [{ chord: "Am", word: "А на войне, " }, { chord: "Dm", word: "как на войне," }],
+      [{ chord: "Am", word: "Патроны, " }, { chord: "", word: "водка, " }, { chord: "F", word: "махорка " }, { chord: "", word: "в цене." }],
+      [{ chord: "Dm", word: "А на войне, " }, { chord: "Am", word: "нелегкий труд," }],
+      [{ chord: "E", word: "A " }, { chord: "", word: "сам стреляй, " }, { chord: "Am", word: "а " }, { chord: "", word: "то — убьют" }],
+      [{ chord: "Dm", word: "" }, { chord: "Am", word: "" }, { chord: "E", word: "" }, { chord: "Am", word: "" }],
+      [{ chord: "Am", word: "А на войне, " }, { chord: "Dm", word: "как на войне," }],
+      [{ chord: "Am", word: "Подруга " }, { chord: "", word: "вспомни " }, { chord: "F", word: "обо " }, { chord: "", word: "мне." }],
+      [{ chord: "Dm", word: "А на войне, " }, { chord: "Am", word: "неровен час," }],
+      [{ chord: "E", word: "A " }, { chord: "", word: "может мы, а " }, { chord: "Am", word: "может " }, { chord: "", word: "нас" }],
+      [{ chord: "Dm", word: "" }, { chord: "Am", word: "" }, { chord: "E", word: "" }, { chord: "Am", word: "" }]
+    ];
+
+    const songInfoText = `«Комбат» — одна из самых известных песен группы «Любэ», написанная в 1990 году. Песня посвящена афганской войне и рассказывает о тяжёлой жизни солдат на передовой. Простые, почти разговорные строки передают суровую правду войны, дружбу, страх и надежду на возвращение домой.`;
+
+    const otherSongsList = [
+      { href: "kon.html", title: "Конь" },
+      { href: "../kino/gruppa-krovi.html", title: "Группа крови" },
+      { href: "../ddt/osen.html", title: "Осень" }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initSongPage(originalLyrics, songInfoText, otherSongsList);
+    });
+  </script>
+</body>
+</html>

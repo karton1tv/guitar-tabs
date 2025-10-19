@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Восьмиклассница – Кино | Аккорды</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+</head>
+<body>
+  <header class="global-nav">
+    <a href="../../../tabs/index.html" class="nav-link">Табы для гитары</a>
+    <a href="../../../chords/index.html" class="nav-link active">Аккорды для песен</a>
+  </header>
+
+  <main class="song-page">
+    <button onclick="goBackToChords()" class="back-button">← Назад к песням</button>
+    <h1>Восьмиклассница — Кино</h1>
+
+    <div class="controls">
+      <div class="control-group">
+        <button id="toggleScroll">▶ Автопрокрутка</button>
+        <label>Скорость:</label>
+        <select id="scrollSpeed">
+          <option value="10000">Медленно</option>
+          <option value="6000" selected>Средне</option>
+          <option value="3000">Быстро</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <button onclick="transpose(-1)">♭</button>
+        <span id="transposeLabel">Тональность: 0</span>
+        <button onclick="transpose(1)">♯</button>
+      </div>
+    </div>
+
+    <div class="song-layout">
+      <div class="lyrics-column">
+        <h2>Аккорды песни</h2>
+        <div class="lyrics-container" id="lyricsContainer"></div>
+
+        <h2>О песне</h2>
+        <div class="song-info"></div>
+
+        <div class="other-songs-list">
+          <h2>Другие песни исполнителя</h2>
+          <ul></ul>
+        </div>
+      </div>
+      <div class="chords-sidebar" id="chordsSidebar"></div>
+    </div>
+  </main>
+
+  <script src="../../../assets/js/chords.js"></script>
+  <script>
+    const originalLyrics = [
+      [{ chord: "Am", word: "" }, { chord: "Em", word: "" }],
+      [{ chord: "Am", word: "Пустынной " }, { chord: "Em", word: "улицей вдвоем" }],
+      [{ chord: "C", word: "С тобой " }, { chord: "G", word: "куда-то мы идем," }],
+      [{ chord: "F", word: "Я курю, " }, { chord: "G", word: "а ты " }, { chord: "C", word: "конфетки " }, { chord: "Am", word: "ешь." }],
+      [{ chord: "Am", word: "И светят " }, { chord: "Em", word: "фонари давно," }],
+      [{ chord: "C", word: "Ты говоришь: " }, { chord: "G", word: "\"Пойдем в кино\"," }],
+      [{ chord: "F", word: "А я тебя " }, { chord: "G", word: "зову " }, { chord: "C", word: "в кабак, " }, { chord: "Am", word: "конечно." }],
+      [{ chord: "F", word: "Мм-м, " }, { chord: "G", word: "восьмиклассница " }, { chord: "C", word: "а-а," }, { chord: "Am", word: "" }],
+      [{ chord: "F", word: "Мм-м..." }, { chord: "G", word: "" }],
+      [{ chord: "Am", word: "" }, { chord: "Em", word: "" }],
+      [{ chord: "Am", word: "Ты говоришь, " }, { chord: "Em", word: "что у тебя" }],
+      [{ chord: "C", word: "По географии " }, { chord: "G", word: "трояк," }],
+      [{ chord: "F", word: "А мне на это " }, { chord: "G", word: "просто " }, { chord: "C", word: "наплевать." }],
+      [{ chord: "Am", word: "Ты говоришь, " }, { chord: "Em", word: "из-за тебя" }],
+      [{ chord: "C", word: "Там кто-то " }, { chord: "G", word: "получил синяк —" }],
+      [{ chord: "F", word: "Многозначительно " }, { chord: "G", word: "молчу, " }, { chord: "C", word: "и дальше мы идем " }, { chord: "Am", word: "гулять." }],
+      [{ chord: "F", word: "Мм-м, " }, { chord: "G", word: "восьмиклассница " }, { chord: "C", word: "а-а," }, { chord: "Am", word: "" }],
+      [{ chord: "F", word: "Мм-м..." }, { chord: "G", word: "" }],
+      [{ chord: "Am", word: "" }, { chord: "Em", word: "" }],
+      [{ chord: "Am", word: "Мамина " }, { chord: "Em", word: "помада," }],
+      [{ chord: "C", word: "Сапоги " }, { chord: "G", word: "старшей сестры," }],
+      [{ chord: "F", word: "Мне легко " }, { chord: "G", word: "с тобой, " }, { chord: "C", word: "а ты гордишься " }, { chord: "Am", word: "мной," }],
+      [{ chord: "Am", word: "Ты любишь " }, { chord: "Em", word: "своих кукол" }],
+      [{ chord: "C", word: "И воздушные " }, { chord: "G", word: "шары." }],
+      [{ chord: "F", word: "Но в десять " }, { chord: "G", word: "ровно мама " }, { chord: "C", word: "ждет тебя " }, { chord: "Am", word: "домой." }],
+      [{ chord: "F", word: "Мм-м, " }, { chord: "G", word: "восьмиклассница " }, { chord: "C", word: "а-а," }, { chord: "Am", word: "" }],
+      [{ chord: "F", word: "Мм-м..." }, { chord: "G", word: "" }],
+      [{ chord: "Am", word: "" }, { chord: "Em", word: "" }]
+    ];
+
+    const songInfoText = `«Восьмиклассница» — одна из самых лиричных и нежных песен Виктора Цоя и группы «Кино». Написана в 1985 году, вошла в альбом «Это не любовь». Песня передаёт трогательный образ юной девочки на пороге взросления.`;
+
+    const otherSongsList = [
+      { href: "gruppa-krovi.html", title: "Группа крови" },
+      { href: "peremen.html", title: "Перемен!" },
+      { href: "zvezda.html", title: "Звезда по имени Солнце" }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initSongPage(originalLyrics, songInfoText, otherSongsList);
+    });
+  </script>
+</body>
+</html>
